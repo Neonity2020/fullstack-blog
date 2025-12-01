@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -X GET:*)",
+      "Bash(curl -s http://localhost:3000:*)",
+      "Bash(curl:*)",
+      "Bash(echo \"DATABASE_URL: $DATABASE_URL\":*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

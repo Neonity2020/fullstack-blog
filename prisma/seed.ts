@@ -1,0 +1,62 @@
+import { PrismaClient, Prisma } from "../app/generated/prisma/client";
+import { PrismaPg } from '@prisma/adapter-pg'
+import 'dotenv/config'
+
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL,
+})
+
+const prisma = new PrismaClient({
+  adapter,
+});
+
+const userData: Prisma.UserCreateInput[] = [
+  {
+    name: "Alice",
+    email: "alice@prisma.io",
+    username: "alice",
+    password: "password123",
+    articles: {
+      create: [
+        {
+          title: "Join the Prisma Discord",
+          content: "https://pris.ly/discord",
+          status: 'PUBLISHED',
+          slug: 'join-the-prisma-discord',
+          publishedAt: new Date(),
+        },
+        {
+          title: "Prisma on YouTube",
+          content: "https://pris.ly/youtube",
+          status: 'DRAFT',
+          slug: 'prisma-on-youtube',
+        },
+      ],
+    },
+  },
+  {
+    name: "Bob",
+    email: "bob@prisma.io",
+    username: "bob",
+    password: "password123",
+    articles: {
+      create: [
+        {
+          title: "Follow Prisma on Twitter",
+          content: "https://www.twitter.com/prisma",
+          status: 'PUBLISHED',
+          slug: 'follow-prisma-on-twitter',
+          publishedAt: new Date(),
+        },
+      ],
+    },
+  },
+];
+
+export async function main() {
+  for (const u of userData) {
+    await prisma.user.create({ data: u });
+  }
+}
+
+main();
